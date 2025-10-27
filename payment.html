@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>myFacture - Paiement</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+    />
+  </head>
+  <body>
+    <header role="banner">
+      <div class="logo">myFacture</div>
+      <nav role="navigation">
+        <a href="index.html" aria-label="Aller à la page d'accueil">Accueil</a>
+        <a href="#welcome" aria-label="Section Bienvenue">Bienvenue</a>
+        <a href="#about" aria-label="Section À propos">À propos</a>
+        <a href="#gallery" aria-label="Section Galerie">Galerie</a>
+        <input
+          type="text"
+          placeholder="Rechercher..."
+          aria-label="Rechercher sur le site"
+        />
+        <a href="#cart" aria-label="Accéder au panier">🛒</a>
+      </nav>
+    </header>
+    <main role="main">
+      <section class="payment-section" aria-labelledby="payment-title">
+        <h1 id="payment-title">Paiement de la Facture</h1>
+        <form id="paymentForm" class="payment-form" role="form" novalidate>
+          <input type="hidden" id="invoiceNumber" value="" />
+          <input type="hidden" id="invoiceAmount" value="" />
+          <p id="invoiceDetails" class="payment-details"></p>
+          <input
+            type="text"
+            placeholder="Numéro de carte (ex: 1234 5678 9012 3456)"
+            required
+            aria-label="Entrer le numéro de carte"
+            pattern="\d{4}\s\d{4}\s\d{4}\s\d{4}"
+          />
+          <input
+            type="text"
+            placeholder="Date d'expiration (MM/AA)"
+            required
+            aria-label="Entrer la date d'expiration"
+            pattern="(0[1-9]|1[0-2])\/[0-9]{2}"
+          />
+          <input
+            type="text"
+            placeholder="CVV (3 chiffres)"
+            required
+            aria-label="Entrer le code CVV"
+            pattern="\d{3}"
+          />
+          <button
+            type="submit"
+            onclick="processPayment()"
+            aria-label="Confirmer le paiement"
+          >
+            Payer
+          </button>
+        </form>
+        <p class="security-note">🔒 Paiement sécurisé avec chiffrement SSL</p>
+      </section>
+    </main>
+    <footer role="contentinfo">
+      <div class="footer-content">
+        <div class="footer-logo">myFacture</div>
+        <div class="footer-info">
+          <p>01 23 45 67 89</p>
+          <p>
+            <a href="https://www.monsite.com" target="_blank" rel="noopener"
+              >www.monsite.com</a
+            >
+          </p>
+          <p>Tunis, Tunisie</p>
+        </div>
+        <div class="footer-links">
+          <p>
+            <a href="#privacy" aria-label="Politique de confidentialité"
+              >Politique de confidentialité</a
+            >
+          </p>
+          <p>
+            <a href="#accessibility" aria-label="Déclaration d’accessibilité"
+              >Déclaration d’accessibilité</a
+            >
+          </p>
+          <p>
+            <a href="#terms" aria-label="Conditions générales"
+              >Conditions générales</a
+            >
+          </p>
+          <p>
+            <a href="#refund" aria-label="Politique de remboursement"
+              >Politique de remboursement</a
+            >
+          </p>
+        </div>
+      </div>
+      <button aria-label="Afficher les icônes cachées">
+        Afficher les icônes cachées
+      </button>
+    </footer>
+    <script>
+      // Récupérer les paramètres de l'URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const invoiceNumber = urlParams.get("invoice");
+      const amount = urlParams.get("amount");
+      document.getElementById("invoiceNumber").value = invoiceNumber || "";
+      document.getElementById("invoiceAmount").value = amount || "";
+      document.getElementById("invoiceDetails").textContent = `Facture ${
+        invoiceNumber || "N/A"
+      } - Montant: ${amount || "0"} €`;
+
+      function processPayment(event) {
+        event.preventDefault(); // Empêche la soumission par défaut
+        const cardNumber = document.querySelector(
+          "#paymentForm input[placeholder='Numéro de carte (ex: 1234 5678 9012 3456)']"
+        );
+        const expiryDate = document.querySelector(
+          "#paymentForm input[placeholder='Date d'expiration (MM/AA)']"
+        );
+        const cvv = document.querySelector(
+          "#paymentForm input[placeholder='CVV (3 chiffres)']"
+        );
+
+        if (
+          !cardNumber.value.match(/\d{4}\s\d{4}\s\d{4}\s\d{4}/) ||
+          !expiryDate.value.match(/(0[1-9]|1[0-2])\/[0-9]{2}/) ||
+          !cvv.value.match(/\d{3}/)
+        ) {
+          alert(
+            "Veuillez vérifier les informations de paiement (numéro de carte, date d'expiration ou CVV invalide)."
+          );
+          return;
+        }
+
+        // Simulation de paiement
+        alert(
+          `Paiement de ${
+            amount || "0"
+          } € effectué avec succès pour la facture ${invoiceNumber || "N/A"}.`
+        );
+        window.location.href = "dashboard.html";
+      }
+    </script>
+  </body>
+</html>

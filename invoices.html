@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>myFacture - Vos Factures</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  </head>
+  <body>
+    <header role="banner">
+      <div class="logo">myFacture</div>
+      <nav role="navigation">
+        <a href="index.html" aria-label="Aller à la page d'accueil">Accueil</a>
+        <a href="#welcome" aria-label="Section Bienvenue">Bienvenue</a>
+        <a href="#about" aria-label="Section À propos">À propos</a>
+        <a href="#gallery" aria-label="Section Galerie">Galerie</a>
+        <input
+          type="text"
+          placeholder="Rechercher..."
+          aria-label="Rechercher sur le site"
+        />
+        <a href="#cart" aria-label="Accéder au panier">🛒</a>
+      </nav>
+    </header>
+    <main role="main">
+      <section class="invoice-section" aria-labelledby="invoice-title">
+        <h1 id="invoice-title">Vos Factures</h1>
+        <table
+          class="invoice-table"
+          role="table"
+          aria-describedby="invoice-table-desc"
+        >
+          <caption id="invoice-table-desc" class="visually-hidden">
+            Liste de vos factures avec détails et options de paiement
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Numéro de Facture</th>
+              <th scope="col">Date</th>
+              <th scope="col">Montant (€)</th>
+              <th scope="col">Statut</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>FACT-001</td>
+              <td>01/08/2025</td>
+              <td>50.00</td>
+              <td>Déjà payé</td>
+              <td><span aria-label="Facture déjà payée">Déjà payé</span></td>
+            </tr>
+            <tr>
+              <td>FACT-002</td>
+              <td>15/07/2025</td>
+              <td>45.00</td>
+              <td>Non payé</td>
+              <td>
+                <button
+                  onclick="openPaymentModal('FACT-002', 45.00)"
+                  aria-label="Payer la facture FACT-002"
+                >
+                  Payer
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+    <footer role="contentinfo">
+      <div class="footer-content">
+        <div class="footer-logo">myFacture</div>
+        <div class="footer-info">
+          <p>01 23 45 67 89</p>
+          <p>
+            <a href="https://www.monsite.com" target="_blank" rel="noopener"
+              >www.monsite.com</a
+            >
+          </p>
+          <p>Tunis, Tunisie</p>
+        </div>
+        <div class="footer-links">
+          <p>
+            <a href="#privacy" aria-label="Politique de confidentialité"
+              >Politique de confidentialité</a
+            >
+          </p>
+          <p>
+            <a href="#accessibility" aria-label="Déclaration d’accessibilité"
+              >Déclaration d’accessibilité</a
+            >
+          </p>
+          <p>
+            <a href="#terms" aria-label="Conditions générales"
+              >Conditions générales</a
+            >
+          </p>
+          <p>
+            <a href="#refund" aria-label="Politique de remboursement"
+              >Politique de remboursement</a
+            >
+          </p>
+        </div>
+      </div>
+      <button aria-label="Afficher les icônes cachées">
+        Afficher les icônes cachées
+      </button>
+    </footer>
+    <div
+      id="paymentModal"
+      class="modal"
+      role="dialog"
+      aria-labelledby="payment-modal-title"
+    >
+      <div class="modal-content">
+        <span class="close" onclick="closeModal()" aria-label="Fermer la modale"
+          >&times;</span
+        >
+        <h2 id="payment-modal-title">Options de Paiement</h2>
+        <p>
+          Facture sélectionnée : <span id="modalInvoiceNumber"></span> - Montant
+          : <span id="modalInvoiceAmount"></span> €
+        </p>
+        <button
+          onclick="redirectToPayment()"
+          aria-label="Payer la totalité de la facture"
+        >
+          Payer la totalité
+        </button>
+        <button onclick="showFacilitesForm()" aria-label="Payer par facilités">
+          Payer par facilités
+        </button>
+        <div id="facilitesForm" class="facilites-form" style="display: none">
+          <h3>Demande de Paiement par Facilités</h3>
+          <textarea
+            placeholder="Motif de la demande"
+            required
+            aria-label="Motif de la demande de paiement par facilités"
+          ></textarea>
+          <label>
+            <input
+              type="checkbox"
+              required
+              aria-label="Accepter les conditions"
+            />
+            J'accepte les conditions
+          </label>
+          <button
+            onclick="submitFacilitesRequest()"
+            aria-label="Soumettre la demande de paiement par facilités"
+          >
+            Soumettre la demande
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function downloadPDF(invoiceNumber, date, amount) {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        doc.setFontSize(16);
+        doc.text("Facture - myFacture", 20, 20);
+        doc.setFontSize(12);
+        doc.text(`Numéro de Facture: ${invoiceNumber}`, 20, 30);
+        doc.text(`Date: ${date}`, 20, 40);
+        doc.text(`Montant: ${amount} €`, 20, 50);
+        doc.save(`facture_${invoiceNumber}.pdf`);
+      }
+
+      let currentInvoice = "";
+      let currentAmount = 0;
+
+      function openPaymentModal(invoiceNumber, amount) {
+        currentInvoice = invoiceNumber;
+        currentAmount = amount;
+        document.getElementById("modalInvoiceNumber").textContent =
+          invoiceNumber;
+        document.getElementById("modalInvoiceAmount").textContent = amount;
+        document.getElementById("paymentModal").style.display = "block";
+      }
+
+      function closeModal() {
+        document.getElementById("paymentModal").style.display = "none";
+        document.getElementById("facilitesForm").style.display = "none";
+      }
+
+      function redirectToPayment() {
+        window.location.href = `payment.html?invoice=${currentInvoice}&amount=${currentAmount}`;
+        closeModal();
+      }
+
+      function showFacilitesForm() {
+        document.getElementById("facilitesForm").style.display = "block";
+      }
+
+      function submitFacilitesRequest() {
+        const textarea = document.querySelector("#facilitesForm textarea");
+        const checkbox = document.querySelector(
+          "#facilitesForm input[type='checkbox']"
+        );
+        if (textarea.value.trim() && checkbox.checked) {
+          alert(
+            `Demande de paiement par facilités pour la facture ${currentInvoice} soumise avec succès.`
+          );
+          closeModal();
+          window.location.href = "dashboard.html";
+        } else {
+          alert("Veuillez remplir tous les champs et accepter les conditions.");
+        }
+      }
+
+      // Fermer la modale si on clique en dehors
+      window.onclick = function (event) {
+        const modal = document.getElementById("paymentModal");
+        if (event.target === modal) {
+          closeModal();
+        }
+      };
+
+      // Ajouter un bouton pour télécharger la facture PDF
+      document.querySelectorAll(".invoice-table tbody tr").forEach((row) => {
+        const [invoiceNumber, date, amount] = row.querySelectorAll("td");
+        const actionCell = row.querySelector("td:last-child");
+        if (actionCell.textContent !== "Déjà payé") {
+          const downloadBtn = document.createElement("button");
+          downloadBtn.textContent = "Télécharger PDF";
+          downloadBtn.onclick = () =>
+            downloadPDF(
+              invoiceNumber.textContent,
+              date.textContent,
+              amount.textContent
+            );
+          downloadBtn.setAttribute(
+            "aria-label",
+            `Télécharger la facture ${invoiceNumber.textContent} au format PDF`
+          );
+          actionCell.appendChild(downloadBtn);
+        }
+      });
+    </script>
+  </body>
+</html>

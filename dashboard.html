@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>myFacture - Tableau de Bord</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+    />
+  </head>
+  <body>
+    <header role="banner">
+      <div class="logo">myFacture</div>
+      <nav role="navigation">
+        <a href="index.html" aria-label="Aller à la page d'accueil">Accueil</a>
+        <a href="#welcome" aria-label="Section Bienvenue">Bienvenue</a>
+        <a href="#about" aria-label="Section À propos">À propos</a>
+        <a href="#gallery" aria-label="Section Galerie">Galerie</a>
+        <input
+          type="text"
+          placeholder="Rechercher..."
+          aria-label="Rechercher sur le site"
+        />
+        <a href="#cart" aria-label="Accéder au panier">🛒</a>
+      </nav>
+    </header>
+    <main role="main">
+      <section class="dashboard-section" aria-labelledby="dashboard-title">
+        <h1 id="dashboard-title">Bienvenue sur votre Tableau de Bord</h1>
+        <p>Votre token : <span id="token-display"></span></p>
+        <div class="dashboard-buttons" role="navigation">
+          <button
+            onclick="window.location.href='consumption.html'"
+            aria-label="Voir la consommation"
+          >
+            Voir Consommation
+          </button>
+          <button
+            onclick="window.location.href='invoices.html'"
+            aria-label="Voir les factures"
+          >
+            Voir Factures
+          </button>
+          <button onclick="openAlertModal()" aria-label="Voir les alertes">
+            Voir Alertes
+          </button>
+        </div>
+      </section>
+    </main>
+    <footer role="contentinfo">
+      <div class="footer-content">
+        <div class="footer-logo">myFacture</div>
+        <div class="footer-info">
+          <p>01 23 45 67 89</p>
+          <p>
+            <a href="https://www.monsite.com" target="_blank" rel="noopener"
+              >www.monsite.com</a
+            >
+          </p>
+          <p>Tunis, Tunisie</p>
+        </div>
+        <div class="footer-links">
+          <p>
+            <a href="#privacy" aria-label="Politique de confidentialité"
+              >Politique de confidentialité</a
+            >
+          </p>
+          <p>
+            <a href="#accessibility" aria-label="Déclaration d’accessibilité"
+              >Déclaration d’accessibilité</a
+            >
+          </p>
+          <p>
+            <a href="#terms" aria-label="Conditions générales"
+              >Conditions générales</a
+            >
+          </p>
+          <p>
+            <a href="#refund" aria-label="Politique de remboursement"
+              >Politique de remboursement</a
+            >
+          </p>
+        </div>
+      </div>
+      <button aria-label="Afficher les icônes cachées">
+        Afficher les icônes cachées
+      </button>
+    </footer>
+    <div id="message" class="message" role="alert" aria-live="polite"></div>
+    <div
+      id="alertModal"
+      class="modal"
+      role="dialog"
+      aria-labelledby="alert-modal-title"
+    >
+      <div class="modal-content">
+        <span
+          class="close"
+          onclick="closeAlertModal()"
+          aria-label="Fermer la modale"
+          >&times;</span
+        >
+        <h2 id="alert-modal-title">Vos Alertes (Derniers 6 Mois)</h2>
+        <ul>
+          <li>08/08/2025 - Coupure d'eau prévue dans votre région demain.</li>
+          <li>
+            16/07/2025 - Consommation élevée (25 m³) détectée, supérieure à
+            votre moyenne de 22.3 m³.
+          </li>
+          <li>
+            05/07/2025 - Suspicion de fuite : consommation anormale (25 m³ vs
+            moyenne 22.3 m³).
+          </li>
+          <li>
+            12/06/2025 - Avertissement : consommation proche du seuil maximal
+            (20 m³).
+          </li>
+          <li>
+            20/05/2025 - Coupure d'eau dans votre région, service rétabli le
+            21/05.
+          </li>
+          <li>
+            15/04/2025 - Consommation stable (moyenne 22.3 m³), aucune action
+            requise.
+          </li>
+          <li>10/03/2025 - Maintenance prévue, vérifiez votre consommation.</li>
+          <li>25/02/2025 - Aucune anomalie détectée.</li>
+        </ul>
+        <p>Toutes ces alertes ont été envoyées à votre email enregistré.</p>
+      </div>
+    </div>
+
+    <script>
+      // Définir les fonctions globalement pour s'assurer qu'elles sont accessibles
+      function openAlertModal() {
+        console.log("Tentative d'ouverture de la modale alertModal");
+        const modal = document.getElementById("alertModal");
+        if (modal) {
+          console.log("Modale trouvée, changement de style à block");
+          modal.style.display = "block";
+          console.log("Modale devrait être visible");
+        } else {
+          console.error("Erreur : élément alertModal non trouvé dans le DOM");
+          alert("Erreur : la modale n'a pas été trouvée. Vérifiez le HTML.");
+        }
+      }
+
+      function closeAlertModal() {
+        console.log("Tentative de fermeture de la modale");
+        const modal = document.getElementById("alertModal");
+        if (modal) {
+          modal.style.display = "none";
+          console.log("Modale fermée");
+        }
+      }
+
+      // Initialisation au chargement de la page
+      document.addEventListener("DOMContentLoaded", () => {
+        console.log("Page dashboard.html chargée");
+        const tokenDisplay = document.getElementById("token-display");
+        const token = localStorage.getItem("token");
+        if (tokenDisplay) {
+          tokenDisplay.textContent = token || "Non connecté";
+          console.log("Token affiché :", token || "Aucun token");
+        } else {
+          console.error("Élément token-display non trouvé");
+        }
+
+        // Fermer la modale si on clique en dehors
+        window.onclick = function (event) {
+          const modal = document.getElementById("alertModal");
+          if (modal && event.target === modal) {
+            closeAlertModal();
+            console.log("Modale fermée par clic extérieur");
+          }
+        };
+
+        // Ajouter un bouton de déconnexion
+        const logoutButton = document.createElement("button");
+        logoutButton.textContent = "Déconnexion";
+        logoutButton.setAttribute("aria-label", "Déconnexion");
+        logoutButton.addEventListener("click", () => {
+          console.log("Déconnexion initiée");
+          localStorage.removeItem("token");
+          window.location.href = "login.html";
+          console.log("Redirection vers login.html");
+        });
+        document.querySelector(".dashboard-buttons").appendChild(logoutButton);
+      });
+
+      function showMessage(text) {
+        const messageDiv = document.getElementById("message");
+        if (messageDiv) {
+          messageDiv.textContent = text;
+          messageDiv.style.display = "block";
+          setTimeout(() => {
+            messageDiv.style.display = "none";
+          }, 3000);
+          console.log("Message affiché :", text);
+        }
+      }
+    </script>
+  </body>
+</html>

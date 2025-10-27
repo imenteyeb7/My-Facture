@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>myFacture - Inscription</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+    />
+  </head>
+  <body>
+    <header role="banner">
+      <div class="logo">myFacture</div>
+      <nav role="navigation">
+        <a href="index.html" aria-label="Aller à la page d'accueil">Accueil</a>
+        <a href="#welcome" aria-label="Section Bienvenue">Bienvenue</a>
+        <a href="#about" aria-label="Section À propos">À propos</a>
+        <a href="#gallery" aria-label="Section Galerie">Galerie</a>
+        <input
+          type="text"
+          placeholder="Rechercher..."
+          aria-label="Rechercher sur le site"
+        />
+        <a href="#cart" aria-label="Accéder au panier">🛒</a>
+      </nav>
+    </header>
+    <main role="main">
+      <section class="register-section" aria-labelledby="register-title">
+        <h1 id="register-title">Inscription</h1>
+        <form id="registerForm" novalidate role="form">
+          <input
+            type="text"
+            id="nom"
+            placeholder="Nom"
+            required
+            aria-label="Entrer votre nom"
+          />
+          <input
+            type="text"
+            id="prenom"
+            placeholder="Prénom"
+            required
+            aria-label="Entrer votre prénom"
+          />
+          <input
+            type="text"
+            id="adresse"
+            placeholder="Adresse"
+            required
+            aria-label="Entrer votre adresse"
+          />
+          <input
+            type="text"
+            id="colonie"
+            placeholder="Colonie"
+            required
+            aria-label="Entrer votre colonie"
+          />
+          <input
+            type="text"
+            id="contrat"
+            placeholder="Contrat d'abonnement"
+            required
+            aria-label="Entrer votre contrat d'abonnement"
+          />
+          <input
+            type="email"
+            id="email"
+            placeholder="Email pour les alertes"
+            required
+            aria-label="Entrer votre email"
+          />
+          <input
+            type="password"
+            id="mot_de_passe"
+            placeholder="Mot de passe"
+            required
+            aria-label="Entrer votre mot de passe"
+          />
+          <input
+            type="text"
+            id="cin"
+            placeholder="Numéro de CIN"
+            required
+            aria-label="Entrer votre numéro de CIN"
+          />
+          <button type="submit" aria-label="S'inscrire">S'inscrire</button>
+        </form>
+      </section>
+    </main>
+    <footer role="contentinfo">
+      <div class="footer-content">
+        <div class="footer-logo">myFacture</div>
+        <div class="footer-info">
+          <p>01 23 45 67 89</p>
+          <p>
+            <a href="https://www.monsite.com" target="_blank" rel="noopener"
+              >www.monsite.com</a
+            >
+          </p>
+          <p>Tunis, Tunisie</p>
+        </div>
+        <div class="footer-links">
+          <p>
+            <a href="#privacy" aria-label="Politique de confidentialité"
+              >Politique de confidentialité</a
+            >
+          </p>
+          <p>
+            <a href="#accessibility" aria-label="Déclaration d’accessibilité"
+              >Déclaration d’accessibilité</a
+            >
+          </p>
+          <p>
+            <a href="#terms" aria-label="Conditions générales"
+              >Conditions générales</a
+            >
+          </p>
+          <p>
+            <a href="#refund" aria-label="Politique de remboursement"
+              >Politique de remboursement</a
+            >
+          </p>
+        </div>
+      </div>
+      <button aria-label="Afficher les icônes cachées">
+        Afficher les icônes cachées
+      </button>
+    </footer>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const form = document.getElementById("registerForm");
+        if (form) {
+          form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const formData = {
+              nom: document.getElementById("nom").value,
+              prenom: document.getElementById("prenom").value,
+              adresse: document.getElementById("adresse").value,
+              colonie: document.getElementById("colonie").value,
+              email: document.getElementById("email").value,
+              mot_de_passe: document.getElementById("mot_de_passe").value,
+              cin: document.getElementById("cin").value,
+            };
+            try {
+              const response = await fetch("http://localhost:3000/register", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(formData),
+              });
+              const result = await response.text();
+              alert(result);
+            } catch (error) {
+              console.error("Erreur:", error);
+              alert("Une erreur est survenue. Vérifiez la console.");
+            }
+          });
+        } else {
+          console.error("Formulaire non trouvé");
+        }
+      });
+    </script>
+  </body>
+</html>

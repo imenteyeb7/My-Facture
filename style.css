@@ -1,0 +1,818 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f5f7fa;
+    color: #2c3e50;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: linear-gradient(90deg, #1e40af, #2c5282);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+nav a {
+    margin: 0 15px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.1em;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #ecf0f1;
+}
+
+nav input {
+    padding: 8px 12px;
+    border: 1px solid #ffffff;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    font-size: 1em;
+}
+
+nav input::placeholder {
+    color: #dfe6e9;
+}
+
+/* Main Content */
+main {
+    padding: 60px 20px;
+    min-height: calc(100vh - 200px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Hero Section (index.html) */
+.hero {
+    text-align: center;
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #ffffff, #f5f7fa);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.hero h1 {
+    font-size: 2.8em;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.hero p {
+    font-size: 1.2em;
+    color: #7f8c8d;
+    max-width: 700px;
+    margin: 0 auto 30px;
+}
+
+.hero button {
+    background: linear-gradient(45deg, #1e40af, #2c5282);
+    color: #ffffff;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 500;
+    transition: transform 0.2s ease, background 0.3s ease;
+    box-shadow: 0 4px 15px rgba(30, 64, 175, 0.3);
+}
+
+.hero button:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(45deg, #163a8f, #2a4365);
+}
+
+/* Image Section (index.html) */
+.image-section {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.image-section img {
+    max-width: 45%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.image-section img:hover {
+    transform: scale(1.05);
+}
+
+/* Login Section (login.html) */
+.login-section {
+    text-align: center;
+    padding: 50px 20px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.login-section h1 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+.login-section form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    border: 1px solid #ecf0f1;
+}
+
+.login-section input[type="email"],
+.login-section input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #bdc3c7;
+    border-radius: 8px;
+    font-size: 1em;
+    color: #2c3e50;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-section input[type="email"]:focus,
+.login-section input[type="password"]:focus {
+    outline: none;
+    border-color: #1e40af;
+    box-shadow: 0 0 8px rgba(30, 64, 175, 0.3);
+}
+
+.login-section button {
+    margin: 10px 5px;
+    width: 100%;
+    max-width: 250px;
+}
+
+.login-section .forgot-password {
+    margin-top: 15px;
+    font-size: 1em;
+    color: #7f8c8d;
+}
+
+.login-section .forgot-password a {
+    color: #1e40af;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.login-section .forgot-password a:hover {
+    color: #163a8f;
+}
+
+/* Dashboard Section (dashboard.html) */
+.dashboard-section {
+    text-align: center;
+    max-width: 1000px;
+    width: 100%;
+}
+
+.dashboard-section h1 {
+    font-size: 2.8em;
+    color: #2c3e50;
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+.dashboard-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 800px;
+    width: 100%;
+    margin: 40px 0;
+}
+
+.dashboard-buttons button {
+    background: linear-gradient(45deg, #1e40af, #2c5282);
+    color: #ffffff;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 500;
+    transition: transform 0.2s ease, background 0.3s ease;
+    box-shadow: 0 4px 15px rgba(30, 64, 175, 0.3);
+}
+
+.dashboard-buttons button:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(45deg, #163a8f, #2a4365);
+}
+
+/* Modal (dashboard.html, invoices.html) */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.modal-content {
+    background: #ffffff;
+    margin: 5% auto;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 700px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.close {
+    color: #e74c3c;
+    float: right;
+    font-size: 32px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close:hover,
+.close:focus {
+    color: #c0392b;
+}
+
+.modal ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.modal li {
+    margin: 15px 0;
+    color: #2c3e50;
+    font-size: 1.1em;
+    padding-left: 20px;
+    position: relative;
+}
+
+.modal li:before {
+    content: "•";
+    color: #1e40af;
+    position: absolute;
+    left: 0;
+}
+
+/* Message Notification (dashboard.html) */
+.message {
+    display: none;
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #1e40af;
+    color: #ffffff;
+    padding: 12px 25px;
+    border-radius: 8px;
+    z-index: 1000;
+    font-size: 1.1em;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Invoice Table (invoices.html) */
+.invoice-section {
+    text-align: center;
+    max-width: 1200px;
+    width: 100%;
+}
+
+.invoice-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.invoice-table th,
+.invoice-table td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+.invoice-table th {
+    background: #1e40af;
+    color: #ffffff;
+    font-size: 1.2em;
+    font-weight: 600;
+}
+
+.invoice-table td {
+    color: #2c3e50;
+    font-size: 1.1em;
+}
+
+.invoice-table tr:nth-child(even) {
+    background-color: #f9fbfd;
+}
+
+.invoice-table button {
+    background: #1e40af;
+    color: #ffffff;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.invoice-table button:hover {
+    background: #163a8f;
+    transform: translateY(-2px);
+}
+
+.invoice-table span {
+    color: #27ae60;
+    font-weight: 500;
+}
+
+/* Facilites Form (invoices.html) */
+.facilites-form {
+    margin-top: 20px;
+}
+
+.facilites-form h3 {
+    font-size: 1.5em;
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+.facilites-form textarea {
+    width: 100%;
+    height: 120px;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #bdc3c7;
+    border-radius: 8px;
+    font-size: 1em;
+    color: #2c3e50;
+    resize: vertical;
+    transition: border-color 0.3s ease;
+}
+
+.facilites-form textarea:focus {
+    border-color: #1e40af;
+    box-shadow: 0 0 8px rgba(30, 64, 175, 0.3);
+}
+
+.facilites-form label {
+    display: flex;
+    align-items: center;
+    margin: 10px 0;
+    color: #2c3e50;
+    font-size: 1em;
+}
+
+.facilites-form button {
+    background: #1e40af;
+    color: #ffffff;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.facilites-form button:hover {
+    background: #163a8f;
+    transform: translateY(-2px);
+}
+
+/* Register Section (register.html) */
+.register-section {
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+}
+
+.register-section h1 {
+    font-size: 2.8em;
+    color: #2c3e50;
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+.register-section form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    border: 1px solid #ecf0f1;
+}
+
+.register-section input[type="text"],
+.register-section input[type="email"],
+.register-section input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #bdc3c7;
+    border-radius: 8px;
+    font-size: 1em;
+    color: #2c3e50;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.register-section input[type="text"]:focus,
+.register-section input[type="email"]:focus,
+.register-section input[type="password"]:focus {
+    outline: none;
+    border-color: #1e40af;
+    box-shadow: 0 0 8px rgba(30, 64, 175, 0.3);
+}
+
+.register-section button {
+    background: linear-gradient(45deg, #1e40af, #2c5282);
+    color: #ffffff;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 500;
+    transition: transform 0.2s ease, background 0.3s ease;
+    margin-top: 20px;
+    width: 100%;
+    max-width: 250px;
+}
+
+.register-section button:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(45deg, #163a8f, #2a4365);
+}
+
+/* Consumption Section (consumption.html) */
+.consumption-section {
+    text-align: center;
+    max-width: 1200px;
+    width: 100%;
+}
+
+.dashboard-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    width: 100%;
+}
+
+.chart-section {
+    width: 100%;
+    max-width: 900px;
+    height: 400px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+}
+
+.consumption-table {
+    width: 100%;
+    max-width: 600px;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.consumption-table th,
+.consumption-table td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+.consumption-table th {
+    background: #1e40af;
+    color: #ffffff;
+    font-size: 1.2em;
+    font-weight: 600;
+}
+
+.consumption-table td {
+    color: #2c3e50;
+    font-size: 1.1em;
+}
+
+.consumption-table tr:nth-child(even) {
+    background-color: #f9fbfd;
+}
+
+/* Payment Section (payment.html) */
+.payment-section {
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+}
+
+.payment-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    border: 1px solid #ecf0f1;
+}
+
+.payment-details {
+    margin-bottom: 20px;
+    font-size: 1.2em;
+    color: #2c3e50;
+    font-weight: 500;
+}
+
+.payment-form input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #bdc3c7;
+    border-radius: 8px;
+    font-size: 1em;
+    color: #2c3e50;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.payment-form input[type="text"]:focus {
+    outline: none;
+    border-color: #1e40af;
+    box-shadow: 0 0 8px rgba(30, 64, 175, 0.3);
+}
+
+.payment-form button {
+    background: linear-gradient(45deg, #27ae60, #2ecc71);
+    color: #ffffff;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 500;
+    transition: transform 0.2s ease, background 0.3s ease;
+    margin-top: 20px;
+    width: 100%;
+    max-width: 250px;
+}
+
+.payment-form button:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(45deg, #219653, #27ae60);
+}
+
+.security-note {
+    margin-top: 15px;
+    font-size: 1em;
+    color: #27ae60;
+    font-weight: 500;
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(90deg, #1a2a44, #2c3e50);
+    color: #ffffff;
+    padding: 40px 20px;
+    text-align: center;
+    margin-top: auto;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+.footer-logo {
+    font-size: 2em;
+    font-weight: 700;
+}
+
+.footer-info p,
+.footer-links p {
+    margin: 10px 0;
+    font-size: 1.1em;
+    color: #dfe6e9;
+}
+
+.footer-info a,
+.footer-links a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-info a:hover,
+.footer-links a:hover {
+    color: #ecf0f1;
+}
+
+button[aria-label="Afficher les icônes cachées"] {
+    background: #2c3e50;
+    color: #ffffff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background 0.3s ease;
+}
+
+button[aria-label="Afficher les icônes cachées"]:hover {
+    background: #34495e;
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .logo {
+        margin-bottom: 15px;
+    }
+
+    nav a {
+        margin: 5px 10px;
+        font-size: 1em;
+    }
+
+    .hero {
+        padding: 30px 10px;
+    }
+
+    .hero h1 {
+        font-size: 2.2em;
+    }
+
+    .hero p {
+        font-size: 1.1em;
+    }
+
+    .image-section img {
+        max-width: 100%;
+    }
+
+    .login-section form,
+    .register-section form,
+    .payment-form {
+        padding: 20px;
+    }
+
+    .login-section h1,
+    .register-section h1,
+    .payment-section h1 {
+        font-size: 2.2em;
+    }
+
+    .login-section input[type="email"],
+    .login-section input[type="password"],
+    .register-section input[type="text"],
+    .register-section input[type="email"],
+    .register-section input[type="password"],
+    .payment-form input[type="text"] {
+        font-size: 0.9em;
+    }
+
+    .chart-section {
+        height: 300px;
+    }
+
+    .consumption-table,
+    .invoice-table {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .consumption-table th,
+    .consumption-table td,
+    .invoice-table th,
+    .invoice-table td {
+        min-width: 100px;
+    }
+
+    .modal-content {
+        width: 95%;
+        margin: 10% auto;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+/* Visually Hidden Class for Accessibility */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+.user-welcome {
+    padding: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #1e40af;
+    text-align: right;
+    margin-right: 20px;
+  }
+  .message {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    display: none;
+    z-index: 1000;
+  }
+  .dashboard-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  button {
+    padding: 10px 20px;
+    background-color: #1e40af;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #163d7a;
+  }
